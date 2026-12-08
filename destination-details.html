@@ -1,0 +1,594 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Destination Details | Wanderlust</title>
+
+    <meta name="description"
+        content="Discover destination information, attractions and travel experiences with Wanderlust.">
+
+    <!-- Bootstrap CSS -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Google Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Main CSS -->
+
+    <link rel="stylesheet" href="css/style.css">
+
+
+    <!-- PAGE-SPECIFIC CSS -->
+
+    <style>
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F7F8F4;
+        }
+
+        /* HERO */
+
+        .detail-hero {
+            position: relative;
+            min-height: 480px;
+            display: flex;
+            align-items: center;
+            color: white;
+            background: #163A32;
+            overflow: hidden;
+        }
+
+        .detail-hero img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            inset: 0;
+        }
+
+        .detail-hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                90deg,
+                rgba(12, 30, 24, 0.85),
+                rgba(12, 30, 24, 0.35)
+            );
+        }
+
+        .detail-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 750px;
+            padding: 80px 20px;
+        }
+
+        .detail-country {
+            display: inline-block;
+            background: #287A59;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .detail-hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .detail-hero p {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            max-width: 650px;
+        }
+
+        /* BUTTONS */
+
+        .primary-btn {
+            display: inline-block;
+            background: #E99A45;
+            color: #202923;
+            padding: 13px 25px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 7px;
+            transition: 0.3s;
+            margin-top: 15px;
+        }
+
+        .primary-btn:hover {
+            background: #d7832c;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .secondary-btn {
+            display: inline-block;
+            color: white;
+            border: 1px solid white;
+            padding: 13px 25px;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 7px;
+            margin-top: 15px;
+            margin-left: 10px;
+            transition: 0.3s;
+        }
+
+        .secondary-btn:hover {
+            background: white;
+            color: #163A32;
+        }
+
+        /* SECTION */
+
+        .detail-section {
+            padding: 75px 20px;
+        }
+
+        .section-heading {
+            color: #163A32;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .detail-description {
+            color: #626b65;
+            font-size: 1rem;
+            line-height: 1.9;
+        }
+
+        /* INFORMATION CARDS */
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-top: 35px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+            border-top: 4px solid #287A59;
+        }
+
+        .info-card h3 {
+            color: #163A32;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .info-card p {
+            color: #666;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* ATTRACTIONS */
+
+        .attractions-section {
+            background: white;
+            padding: 75px 20px;
+        }
+
+        .attraction-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-top: 35px;
+        }
+
+        .attraction-card {
+            padding: 28px;
+            border-radius: 12px;
+            background: #F7F8F4;
+            border: 1px solid #e6ebe6;
+            transition: 0.3s;
+        }
+
+        .attraction-card:hover {
+            transform: translateY(-5px);
+            border-color: #287A59;
+        }
+
+        .attraction-card h3 {
+            color: #163A32;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .attraction-card p {
+            color: #666;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* BOOKING CTA */
+
+        .booking-cta {
+            background: #163A32;
+            color: white;
+            text-align: center;
+            padding: 75px 20px;
+        }
+
+        .booking-cta h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .booking-cta p {
+            color: #d5e1da;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        /* FOOTER */
+
+        .detail-footer {
+            background: #102B24;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .detail-footer p {
+            color: #d5e1da;
+            margin: 0;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 768px) {
+
+            .info-grid,
+            .attraction-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-hero {
+                min-height: 420px;
+            }
+
+            .detail-hero-content {
+                padding: 65px 20px;
+            }
+
+            .section-heading {
+                font-size: 1.7rem;
+            }
+
+            .secondary-btn {
+                margin-left: 0;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- NAVIGATION BAR -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark"
+        style="background-color: #163A32;">
+
+        <div class="container">
+
+            <a class="navbar-brand fw-bold fs-3" href="index.html">
+                Wanderlust.
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            Home
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active"
+                            href="destinations.html">
+                            Destinations
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="booking.html">
+                            Book a Trip
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#about">
+                            About
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#contact">
+                            Contact
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- DESTINATION HERO -->
+
+    <section class="detail-hero">
+
+        <img id="detailImage"
+            src="images/hero.jpg"
+            alt="Travel destination">
+
+        <div class="container">
+
+            <div class="detail-hero-content">
+
+                <span class="detail-country" id="detailCountry">
+                    COUNTRY
+                </span>
+
+                <h1 id="detailName">
+                    Destination Name
+                </h1>
+
+                <p id="detailSubtitle">
+                    Discover beautiful destinations with Wanderlust.
+                </p>
+
+                <a href="booking.html"
+                    class="primary-btn"
+                    id="bookDestination">
+
+                    Book This Destination →
+
+                </a>
+
+                <a href="destinations.html"
+                    class="secondary-btn">
+
+                    ← Back to Destinations
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DESTINATION OVERVIEW -->
+
+    <section class="detail-section">
+
+        <div class="container">
+
+            <h2 class="section-heading">
+                Discover <span id="overviewName">This Destination</span>
+            </h2>
+
+            <p class="detail-description"
+                id="detailDescription">
+
+                Explore beautiful destinations and discover
+                unforgettable travel experiences with Wanderlust.
+
+            </p>
+
+
+            <!-- INFORMATION CARDS -->
+
+            <div class="info-grid">
+
+
+                <!-- TRAVEL SEASON -->
+
+                <div class="info-card">
+
+                    <h3>Best Time to Visit</h3>
+
+                    <p id="detailSeason">
+                        Information about the best travel season.
+                    </p>
+
+                </div>
+
+
+                <!-- BUDGET -->
+
+                <div class="info-card">
+
+                    <h3>Estimated Budget</h3>
+
+                    <p id="detailBudget">
+                        Information about the estimated travel budget.
+                    </p>
+
+                </div>
+
+
+                <!-- EXPERIENCE -->
+
+                <div class="info-card">
+
+                    <h3>Travel Experience</h3>
+
+                    <p id="detailExperience">
+                        Discover exciting travel activities.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TOP ATTRACTIONS -->
+
+    <section class="attractions-section">
+
+        <div class="container">
+
+            <h2 class="section-heading">
+                Top Attractions
+            </h2>
+
+            <p class="detail-description">
+                Explore some of the most popular places and
+                attractions at this destination.
+            </p>
+
+
+            <!-- JavaScript inserts attraction cards here -->
+
+            <div class="attraction-grid"
+                id="attractionList">
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- BOOKING CALL TO ACTION -->
+
+    <section class="booking-cta">
+
+        <div class="container">
+
+            <h2>Ready for Your Next Adventure?</h2>
+
+            <p>
+                Let Wanderlust help you plan your next journey.
+                Choose your destination and create memories
+                that last a lifetime.
+            </p>
+
+            <a href="booking.html"
+                class="primary-btn"
+                id="bottomBookButton">
+
+                Start Your Journey →
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="detail-footer">
+
+        <div class="container">
+
+            <h3 class="fw-bold mb-3">
+                Wanderlust.
+            </h3>
+
+            <p>
+                Discover the world. Create unforgettable memories.
+            </p>
+
+            <p class="mt-3">
+                © 2026 Wanderlust Travel & Tourism. All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- BOOTSTRAP JAVASCRIPT -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+
+    <!-- DESTINATION DETAILS JAVASCRIPT -->
+
+    <script src="js/destination-details.js"></script>
+
+
+    <!-- CONNECT BOTTOM BOOKING BUTTON -->
+
+    <script>
+
+        const params = new URLSearchParams(window.location.search);
+
+        const selectedPlace = params.get("place");
+
+        const bottomBookButton =
+            document.getElementById("bottomBookButton");
+
+        if (bottomBookButton && selectedPlace) {
+
+            bottomBookButton.href =
+                `booking.html?place=${encodeURIComponent(selectedPlace)}`;
+
+        }
+
+    </script>
+
+</body>
+
+</html>
